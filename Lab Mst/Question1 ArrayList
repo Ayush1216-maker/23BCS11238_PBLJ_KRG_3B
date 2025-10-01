@@ -1,0 +1,78 @@
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Scanner;
+
+class StudentListEmptyException extends Exception {
+    public StudentListEmptyException(String message) {
+        super(message);
+    }
+}
+
+class StudentManagerMenu {
+    private ArrayList<String> studentList = new ArrayList<>();
+
+    public void addStudent(String name) {
+        studentList.add(name);
+        System.out.println("Added: " + name);
+    }
+
+    public void removeStudent(String name) {
+        if (studentList.remove(name)) {
+            System.out.println("Removed: " + name);
+        } else {
+            System.out.println("Name not found: " + name);
+        }
+    }
+
+    public void displayStudents() throws StudentListEmptyException {
+        if (studentList.isEmpty()) {
+            throw new StudentListEmptyException("Student list is empty!");
+        }
+        Collections.sort(studentList);
+        System.out.println("Sorted names: " + studentList);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        StudentManagerMenu manager = new StudentManagerMenu();
+        int choice;
+
+        do {
+            System.out.println("\n--- Student Manager Menu ---");
+            System.out.println("1. Add Student");
+            System.out.println("2. Remove Student");
+            System.out.println("3. Display Students");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter name to add: ");
+                    String nameToAdd = sc.nextLine();
+                    manager.addStudent(nameToAdd);
+                    break;
+                case 2:
+                    System.out.print("Enter name to remove: ");
+                    String nameToRemove = sc.nextLine();
+                    manager.removeStudent(nameToRemove);
+                    break;
+                case 3:
+                    try {
+                        manager.displayStudents();
+                    } catch (StudentListEmptyException e) {
+                        System.out.println("Error: " + e.getMessage());
+                    }
+                    break;
+                case 4:
+                    System.out.println("Exiting program...");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Try again.");
+            }
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
